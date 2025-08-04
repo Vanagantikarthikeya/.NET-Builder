@@ -16,43 +16,7 @@ interface HistoryProject {
 
 export const ProjectHistory = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [projects] = useState<HistoryProject[]>([
-    {
-      id: '1',
-      prompt: 'Create a todo list application with user authentication and real-time updates',
-      projectType: 'mvc',
-      timestamp: new Date(Date.now() - 1000 * 60 * 30),
-      status: 'completed'
-    },
-    {
-      id: '2',
-      prompt: 'Build an e-commerce API with product catalog, shopping cart, and payment integration',
-      projectType: 'api',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
-      status: 'completed'
-    },
-    {
-      id: '3',
-      prompt: 'Design a blog platform with admin dashboard and comment system',
-      projectType: 'razor',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      status: 'completed'
-    },
-    {
-      id: '4',
-      prompt: 'Create a task management system for teams with project tracking',
-      projectType: 'mvc',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2),
-      status: 'failed'
-    },
-    {
-      id: '5',
-      prompt: 'Build a social media platform with photo sharing and user profiles',
-      projectType: 'mvc',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3),
-      status: 'completed'
-    }
-  ]);
+  const [projects] = useState<HistoryProject[]>([]);
 
   const handleLoadProject = (project: HistoryProject) => {
     console.log('Loading project:', project);
@@ -102,8 +66,8 @@ export const ProjectHistory = () => {
               <div className="flex items-center gap-3">
                 <History className="w-5 h-5 text-primary" />
                 <div>
-                  <CardTitle>Project History</CardTitle>
-                  <CardDescription>Your previously generated .NET applications</CardDescription>
+                  <CardTitle>My Projects</CardTitle>
+                  <CardDescription>Your .NET applications</CardDescription>
                 </div>
               </div>
               <ChevronRight 
@@ -187,8 +151,8 @@ export const ProjectHistory = () => {
               {projects.length === 0 && (
                 <div className="text-center py-12 text-muted-foreground">
                   <History className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                  <p>No projects generated yet.</p>
-                  <p className="text-sm">Start creating your first .NET application above!</p>
+                  <p>No projects yet.</p>
+                  <p className="text-sm">Create your first .NET application to see it here!</p>
                 </div>
               )}
             </CardContent>

@@ -46,9 +46,6 @@ export const Header = () => {
             <a href="#projects" className="text-foreground/80 hover:text-foreground transition-colors">
               My Projects
             </a>
-            <a href="#docs" className="text-foreground/80 hover:text-foreground transition-colors">
-              Documentation
-            </a>
           </nav>
 
           {/* Desktop Actions */}
@@ -96,9 +93,6 @@ export const Header = () => {
               </a>
               <a href="#projects" className="text-foreground/80 hover:text-foreground transition-colors">
                 My Projects
-              </a>
-              <a href="#docs" className="text-foreground/80 hover:text-foreground transition-colors">
-                Documentation
               </a>
               <div className="flex items-center gap-4 pt-4 border-t">
                 <Button

@@ -1,15 +1,19 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { Loader2, Sparkles, Code, Zap } from 'lucide-react';
+import { Loader2, Sparkles, Code, Zap, Paperclip, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export const HeroSection = () => {
   const [prompt, setPrompt] = useState('');
   const [projectType, setProjectType] = useState<'mvc' | 'razor' | 'api'>('mvc');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   const handleGenerate = async () => {
     if (!prompt.trim()) {
@@ -18,17 +22,29 @@ export const HeroSection = () => {
     }
 
     setIsGenerating(true);
-    console.log('Generating project:', { prompt, projectType });
+    console.log('Generating project:', { prompt, projectType, attachedFiles });
     
     // Simulate AI generation process
     setTimeout(() => {
       setIsGenerating(false);
-      // Trigger the project summary display
-      const event = new CustomEvent('projectGenerated', {
-        detail: { prompt, projectType, timestamp: new Date() }
+      // Navigate to the editor page (like Lovable)
+      navigate('/editor', { 
+        state: { prompt, projectType, timestamp: new Date(), attachedFiles } 
       });
-      window.dispatchEvent(event);
     }, 3000);
+  };
+
+  const handleFileAttach = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setAttachedFiles(prev => [...prev, ...files]);
+  };
+
+  const removeFile = (index: number) => {
+    setAttachedFiles(prev => prev.filter((_, i) => i !== index));
   };
 
   const projectTypes = [
@@ -113,14 +129,59 @@ export const HeroSection = () => {
               <Label htmlFor="prompt" className="text-base font-medium">
                 Describe your application:
               </Label>
-              <Textarea
-                id="prompt"
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                placeholder="I want to build a social media platform where users can post photos, follow each other, and like posts. Include user authentication, image upload, and a responsive design..."
-                className="min-h-32 text-base resize-none"
-                disabled={isGenerating}
-              />
+              <div className="relative">
+                <Textarea
+                  id="prompt"
+                  value={prompt}
+                  onChange={(e) => setPrompt(e.target.value)}
+                  placeholder="I want to build a social media platform where users can post photos, follow each other, and like posts. Include user authentication, image upload, and a responsive design..."
+                  className="min-h-32 text-base resize-none pr-12"
+                  disabled={isGenerating}
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute bottom-2 right-2 h-8 w-8"
+                  onClick={handleFileAttach}
+                  disabled={isGenerating}
+                >
+                  <Paperclip className="h-4 w-4" />
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  className="hidden"
+                  onChange={handleFileChange}
+                  accept="image/*,.pdf,.doc,.docx,.txt"
+                />
+              </div>
+              
+              {/* Attached Files */}
+              {attachedFiles.length > 0 && (
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium text-muted-foreground">
+                    Attached files:
+                  </Label>
+                  <div className="flex flex-wrap gap-2">
+                    {attachedFiles.map((file, index) => (
+                      <div key={index} className="flex items-center gap-2 px-3 py-1 bg-muted rounded-full text-sm">
+                        <span className="truncate max-w-32">{file.name}</span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-4 w-4 hover:bg-destructive/20"
+                          onClick={() => removeFile(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Example Prompts */}

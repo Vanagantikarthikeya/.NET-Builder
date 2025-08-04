@@ -12,6 +12,15 @@ const Index = () => {
         <ProjectSummary />
         <ProjectHistory />
       </main>
+      
+      {/* Footer */}
+      <footer className="border-t py-6 bg-muted/30">
+        <div className="container text-center">
+          <p className="text-xs text-muted-foreground">
+            © Karthikeya
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
