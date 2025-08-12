@@ -23,6 +23,7 @@ interface ProjectData {
   projectType: string;
   timestamp: Date;
   attachedFiles?: File[];
+  githubUrl?: string;
 }
 
 export const Editor = () => {
@@ -126,6 +127,16 @@ namespace DemoApp.Controllers
               <Badge variant="outline" className="text-xs">
                 {projectData.projectType.toUpperCase()}
               </Badge>
+              {projectData.githubUrl && (
+                <a
+                  href={projectData.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground underline"
+                >
+                  <ExternalLink className="w-3 h-3" /> Repo
+                </a>
+              )}
             </div>
           </div>
 

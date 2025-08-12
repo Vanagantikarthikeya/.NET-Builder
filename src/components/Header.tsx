@@ -40,8 +40,11 @@ export const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#home" className="text-foreground/80 hover:text-foreground transition-colors">
+            <a href="/" className="text-foreground/80 hover:text-foreground transition-colors">
               Home
+            </a>
+            <a href="/edit" className="text-foreground/80 hover:text-foreground transition-colors">
+              Edit
             </a>
             <a href="#projects" className="text-foreground/80 hover:text-foreground transition-colors">
               My Projects
@@ -88,8 +91,11 @@ export const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden border-t bg-background">
             <nav className="container flex flex-col gap-4 py-4">
-              <a href="#home" className="text-foreground/80 hover:text-foreground transition-colors">
+              <a href="/" className="text-foreground/80 hover:text-foreground transition-colors">
                 Home
+              </a>
+              <a href="/edit" className="text-foreground/80 hover:text-foreground transition-colors">
+                Edit
               </a>
               <a href="#projects" className="text-foreground/80 hover:text-foreground transition-colors">
                 My Projects
